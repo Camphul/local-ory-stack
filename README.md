@@ -43,7 +43,7 @@ Relation to the Ory ecosystem:
 
 Note on provenance and Ory Network project configs
 - This codebase is a modification of how we run this stack in our other project.
-- If you provision an [Ory Network](https://www.ory.sh/docs/ory-network) project, add a small [Ory project configuration](https://www.ory.sh/docs/guides/cli/project-config) generator step that modifies the project config to match this local setup (callback URLs, public/admin base URLs, cookie/CSRF settings, etc.). See also the [Ory CLI](https://www.ory.sh/docs/guides/cli/ory), the local ports and URLs in [docker-compose.yml](docker-compose.yml), and the [Architecture & Components](#architecture--components) section.
+- If you provision an [Ory Network](https://www.ory.sh/network) project, add a small [Ory project configuration](https://www.ory.sh/docs/ecosystem/configuring) generator step that modifies the project config to match this local setup (callback URLs, public/admin base URLs, cookie/CSRF settings, etc.). See also the [Ory CLI](https://www.ory.sh/cli), the local ports and URLs in [docker-compose.yml](docker-compose.yml), and the [Architecture & Components](#architecture--components) section.
 
 ## Target Audience
 - Application developers implementing login, signup, session management, or OAuth2/OIDC.
