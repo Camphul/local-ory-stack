@@ -1,0 +1,122 @@
+serve:
+  cookies:
+    same_site_mode: Lax
+    domain: localhost
+  tls:
+    enabled: false
+  public:
+    cors:
+      enabled: true
+      allowed_origins:
+        - http://localhost:3001
+        - http://localhost:3002
+        - http://localhost:8081
+        - http://localhost:8083
+        - http://localhost:4433
+        - http://localhost:4434
+        - http://localhost:4445
+        - http://kratos:4433
+        - http://kratos:4434
+        - http://localhost:4455
+        - http://selfservice-ui:4455
+      allowed_methods:
+        - POST
+        - GET
+        - PUT
+        - PATCH
+        - DELETE
+        - CONNECT
+        - HEAD
+        - OPTIONS
+        - TRACE
+      allowed_headers:
+        - Authorization
+        - Content-Type
+        - Cookie
+        - Content-Length
+        - Accept-Language
+        - Content-Language
+      exposed_headers:
+        - Cache-Control
+        - Expires
+        - Last-Modified
+        - Pragma
+        - Content-Length
+        - Content-Language
+        - Content-Type
+        - Set-Cookie
+      allow_credentials: true
+      debug: true
+  admin:
+    cors:
+      enabled: true
+      allowed_origins:
+        - http://localhost:3001
+        - http://localhost:3002
+        - http://localhost:8081
+        - http://localhost:8083
+        - http://localhost:4433
+        - http://localhost:4434
+        - http://localhost:4445
+        - http://kratos:4433
+        - http://kratos:4434
+        - http://localhost:4455
+        - http://selfservice-ui:4455
+      allowed_methods:
+        - POST
+        - GET
+        - PUT
+        - PATCH
+        - DELETE
+        - CONNECT
+        - HEAD
+        - OPTIONS
+        - TRACE
+      allowed_headers:
+        - Authorization
+        - Content-Type
+        - Cookie
+        - Content-Length
+        - Accept-Language
+        - Content-Language
+      exposed_headers:
+        - Cache-Control
+        - Expires
+        - Last-Modified
+        - Pragma
+        - Content-Length
+        - Content-Language
+        - Content-Type
+        - Set-Cookie
+      allow_credentials: true
+      debug: true
+urls:
+  self:
+    issuer: http://localhost:4444
+  consent: http://localhost:4455/consent
+  login: http://localhost:4455/login
+  logout: http://localhost:4455/logout
+  identity_provider:
+    publicUrl: http://localhost:4433
+    url: http://localhost:4434
+
+secrets:
+  system:
+    - youReallyNeedToChangeThis
+
+oidc:
+  subject_identifiers:
+    supported_types:
+      - public
+oauth2:
+  token_hook:
+    url: http://host.docker.internal:8083/hooks/auth-token
+    auth:
+      type: api_key
+      config:
+        in: header
+        name: X-API-Key
+        value: 0a31049d-066d-4d5d-8507-c35a38c8d45f
+log:
+  leak_sensitive_values: true
+  level: debug

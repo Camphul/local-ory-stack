@@ -1,0 +1,28 @@
+{
+  "client_id": "84fa9adc-2b87-4fd7-b151-4665ea56ae0c",
+  "client_secret": "foobar123!HelloWorld",
+  "access_token_strategy": "jwt",
+  "audience": [
+    "http://localhost:8081"
+  ],
+  "client_name": "M2M dev",
+  "client_secret_expires_at": 0,
+  "client_uri": "",
+  "grant_types": [
+    "client_credentials"
+  ],
+  "jwks": {},
+  "logo_uri": "",
+  "owner": "",
+  "policy_uri": "",
+  "response_types": [
+    "token"
+  ],
+  "scope": "openid your-scopes",
+  "skip_consent": true,
+  "skip_logout_consent": true,
+  "subject_type": "public",
+  "token_endpoint_auth_method": "client_secret_basic",
+  "tos_uri": "",
+  "userinfo_signed_response_alg": "none"
+}

@@ -1,0 +1,361 @@
+{
+  "cookies": {
+    "same_site": "Lax"
+  },
+  "courier": {
+    "smtp": {
+      "connection_uri": "smtps://test:test@mailslurper:1025/?skip_ssl_verify=true",
+      "from_address": "support@localhost",
+      "from_name": "Dev Local"
+    },
+    "templates": {
+      "login_code": {
+        "valid": {
+          "email": {
+            "body": {}
+          }
+        }
+      },
+      "recovery": {
+        "invalid": {
+          "email": {
+            "body": {}
+          }
+        },
+        "valid": {
+          "email": {
+            "body": {}
+          }
+        }
+      },
+      "recovery_code": {
+        "invalid": {
+          "email": {
+            "body": {}
+          }
+        },
+        "valid": {
+          "email": {
+            "body": {}
+          }
+        }
+      },
+      "registration_code": {
+        "valid": {
+          "email": {
+            "body": {}
+          }
+        }
+      },
+      "verification": {
+        "invalid": {
+          "email": {
+            "body": {}
+          }
+        },
+        "valid": {
+          "email": {
+            "body": {}
+          }
+        }
+      },
+      "verification_code": {
+        "invalid": {
+          "email": {
+            "body": {}
+          }
+        },
+        "valid": {
+          "email": {
+            "body": {}
+          }
+        }
+      }
+    }
+  },
+  "feature_flags": {
+    "cacheable_sessions": false,
+    "cacheable_sessions_max_age": "2m30s",
+    "use_continue_with_transitions": false
+  },
+  "identity": {
+    "default_schema_id": "user_v0",
+    "schemas": [
+      {
+        "id": "user_v0",
+        "url": "base64://ewogICIkaWQiOiAiaHR0cHM6Ly9zY2hlbWFzLm9yeS5zaC9wcmVzZXRzL2tyYXRvcy9pZGVudGl0eS5lbWFpbC5zY2hlbWEuanNvbiIsCiAgIiRzY2hlbWEiOiAiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwKICAicHJvcGVydGllcyI6IHsKICAgICJ0cmFpdHMiOiB7CiAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IHRydWUsCiAgICAgICJwcm9wZXJ0aWVzIjogewogICAgICAgICJlbWFpbCI6IHsKICAgICAgICAgICJmb3JtYXQiOiAiZW1haWwiLAogICAgICAgICAgIm1heExlbmd0aCI6IDMyMCwKICAgICAgICAgICJvcnkuc2gva3JhdG9zIjogewogICAgICAgICAgICAiY3JlZGVudGlhbHMiOiB7CiAgICAgICAgICAgICAgImNvZGUiOiB7CiAgICAgICAgICAgICAgICAiaWRlbnRpZmllciI6IHRydWUsCiAgICAgICAgICAgICAgICAidmlhIjogImVtYWlsIgogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgInBhc3NrZXkiOiB7CiAgICAgICAgICAgICAgICAiZGlzcGxheV9uYW1lIjogdHJ1ZQogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgInBhc3N3b3JkIjogewogICAgICAgICAgICAgICAgImlkZW50aWZpZXIiOiB0cnVlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAidG90cCI6IHsKICAgICAgICAgICAgICAgICJhY2NvdW50X25hbWUiOiB0cnVlCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAid2ViYXV0aG4iOiB7CiAgICAgICAgICAgICAgICAiaWRlbnRpZmllciI6IHRydWUKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJyZWNvdmVyeSI6IHsKICAgICAgICAgICAgICAidmlhIjogImVtYWlsIgogICAgICAgICAgICB9LAogICAgICAgICAgICAidmVyaWZpY2F0aW9uIjogewogICAgICAgICAgICAgICJ2aWEiOiAiZW1haWwiCiAgICAgICAgICAgIH0KICAgICAgICAgIH0sCiAgICAgICAgICAidGl0bGUiOiAiRS1NYWlsIiwKICAgICAgICAgICJ0eXBlIjogInN0cmluZyIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJyZXF1aXJlZCI6IFsKICAgICAgICAiZW1haWwiCiAgICAgIF0sCiAgICAgICJ0eXBlIjogIm9iamVjdCIKICAgIH0KICB9LAogICJ0aXRsZSI6ICJQZXJzb24iLAogICJ0eXBlIjogIm9iamVjdCIKfQ=="
+      }
+    ]
+  },
+  "oauth2_provider": {
+    "override_return_to": true,
+    "url": "http://hydra:4445"
+  },
+  "preview": {
+    "default_read_consistency_level": "strong"
+  },
+  "security": {
+    "account_enumeration": {
+      "mitigate": true
+    }
+  },
+  "selfservice": {
+    "allowed_return_urls": [
+      "http://localhost:4455",
+      "http://localhost:4455/auth/callback",
+      "http://localhost:4455/login",
+      "http://localhost:3001",
+      "http://localhost:3001/auth/callback",
+      "http://localhost:4444",
+      "http://localhost:4444/oauth2/auth"
+    ],
+    "default_browser_return_url": "http://localhost:4455",
+    "flows": {
+      "error": {
+        "ui_url": "http://localhost:4455/error"
+      },
+      "login": {
+        "after": {
+          "code": {
+            "hooks": []
+          },
+          "hooks": [],
+          "lookup_secret": {
+            "hooks": []
+          },
+          "oidc": {
+            "hooks": []
+          },
+          "passkey": {
+            "hooks": []
+          },
+          "password": {
+            "hooks": []
+          },
+          "totp": {
+            "hooks": []
+          },
+          "webauthn": {
+            "hooks": []
+          }
+        },
+        "before": {
+          "hooks": []
+        },
+        "lifespan": "30m0s",
+        "style": "unified",
+        "ui_url": "http://localhost:4455/login"
+      },
+      "logout": {
+        "after": {}
+      },
+      "recovery": {
+        "after": {
+          "hooks": []
+        },
+        "before": {
+          "hooks": []
+        },
+        "enabled": true,
+        "lifespan": "30m0s",
+        "notify_unknown_recipients": false,
+        "ui_url": "http://localhost:4455/recovery",
+        "use": "code"
+      },
+      "registration": {
+        "after": {
+          "code": {
+            "hooks": [
+              {
+                "hook": "session"
+              }
+            ]
+          },
+          "hooks": [],
+          "oidc": {
+            "hooks": [
+              {
+                "hook": "session"
+              }
+            ]
+          },
+          "passkey": {
+            "hooks": [
+              {
+                "hook": "session"
+              }
+            ]
+          },
+          "password": {
+            "hooks": [
+              {
+                "hook": "session"
+              }
+            ]
+          },
+          "webauthn": {
+            "hooks": [
+              {
+                "hook": "session"
+              }
+            ]
+          }
+        },
+        "before": {
+          "hooks": []
+        },
+        "enable_legacy_one_step": true,
+        "enabled": true,
+        "lifespan": "30m0s",
+        "login_hints": true,
+        "ui_url": "http://localhost:4455/registration"
+      },
+      "settings": {
+        "after": {
+          "hooks": [],
+          "lookup_secret": {
+            "hooks": []
+          },
+          "oidc": {
+            "hooks": []
+          },
+          "passkey": {
+            "hooks": []
+          },
+          "password": {
+            "hooks": []
+          },
+          "profile": {
+            "hooks": []
+          },
+          "totp": {
+            "hooks": []
+          },
+          "webauthn": {
+            "hooks": []
+          }
+        },
+        "before": {
+          "hooks": []
+        },
+        "lifespan": "30m0s",
+        "privileged_session_max_age": "15m0s",
+        "required_aal": "highest_available",
+        "ui_url": "http://localhost:4455/settings"
+      },
+      "verification": {
+        "after": {
+          "default_browser_return_url": "http://localhost:4455",
+          "hooks": []
+        },
+        "before": {
+          "hooks": []
+        },
+        "enabled": true,
+        "lifespan": "30m0s",
+        "notify_unknown_recipients": false,
+        "ui_url": "http://localhost:4455/verification",
+        "use": "code"
+      }
+    },
+    "methods": {
+      "b2b": {
+        "config": {
+          "organizations": []
+        }
+      },
+      "code": {
+        "config": {
+          "lifespan": "15m0s",
+          "missing_credential_fallback_enabled": true
+        },
+        "enabled": true,
+        "mfa_enabled": false,
+        "passwordless_enabled": false,
+        "passwordless_login_fallback_enabled": false
+      },
+      "link": {
+        "config": {
+          "base_url": "",
+          "lifespan": "15m0s"
+        },
+        "enabled": true
+      },
+      "lookup_secret": {
+        "enabled": false
+      },
+      "oidc": {
+        "config": {},
+        "enabled": true
+      },
+      "passkey": {
+        "config": {
+          "rp": {
+            "display_name": "Dev Local",
+            "id": "localhost",
+            "origins": [
+              "https://localhost"
+            ]
+          }
+        },
+        "enabled": false
+      },
+      "password": {
+        "config": {
+          "haveibeenpwned_enabled": true,
+          "identifier_similarity_check_enabled": true,
+          "ignore_network_errors": true,
+          "max_breaches": 1,
+          "min_password_length": 8
+        },
+        "enabled": true
+      },
+      "profile": {
+        "enabled": true
+      },
+      "totp": {
+        "config": {
+          "issuer": "Dev Local"
+        },
+        "enabled": false
+      },
+      "webauthn": {
+        "config": {
+          "passwordless": false,
+          "rp": {
+            "display_name": "Dev Local",
+            "id": "localhost",
+            "origins": [
+              "https://localhost"
+            ]
+          }
+        },
+        "enabled": false
+      }
+    }
+  },
+  "serve": {
+    "admin": {
+      "base_url": "http://localhost:4434"
+    },
+    "public": {
+      "base_url": "http://localhost:4433",
+      "cors": {
+        "enabled": true
+      }
+    }
+  },
+  "session": {
+    "cookie": {
+      "persistent": false,
+      "same_site": "Lax"
+    },
+    "lifespan": "72h0m0s",
+    "whoami": {
+      "required_aal": "highest_available",
+      "tokenizer": {
+        "templates": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "client_id": "676e9e29-4b15-427d-8201-afbdfaf2240e",
+  "access_token_strategy": "jwt",
+  "allowed_cors_origins": [
+    "http://localhost:3002",
+    "http://localhost:4444",
+    "http://localhost:4445",
+    "http://localhost:4455",
+    "http://localhost:8081"
+  ],
+  "audience": [
+    "http://localhost:3002/"
+  ],
+  "client_name": "PKCE Dev",
+  "contacts": [
+    "support@localhost"
+  ],
+  "grant_types": [
+    "refresh_token",
+    "authorization_code"
+  ],
+  "logo_uri": "",
+  "metadata": {},
+  "owner": "Local Dev",
+  "post_logout_redirect_uris": [
+    "http://localhost:3002/"
+  ],
+  "redirect_uris": [
+    "http://localhost:3002",
+    "http://localhost:3002/auth/callback",
+    "http://localhost:4455",
+    "http://localhost:4455/auth/callback",
+    "http://localhost:4444",
+    "http://localhost:4444/oauth2/auth"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "scope": "openid offline_access email profile",
+  "skip_consent": true,
+  "skip_logout_consent": false,
+  "subject_type": "public",
+  "token_endpoint_auth_method": "none",
+  "userinfo_signed_response_alg": "none",
+  "AdditionalProperties": {}
+}

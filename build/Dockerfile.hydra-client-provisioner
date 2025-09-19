@@ -1,0 +1,24 @@
+FROM debian:bookworm-slim
+# Environment variables
+ENV ORY_SDK_URL="http://hydra:4445"
+ENV KRATOS_ADMIN_URL="http://kratos:4434"
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PATH="/app/bin:$PATH"
+
+# Use ARG before RUN
+ARG HYDRA_VERSION=v2.3.0
+# Install required packages and clean up
+RUN apt-get update && apt-get install -y ca-certificates curl jq bash git && \
+    rm -rf /var/lib/apt/lists/*
+
+# Create bin directory and set working directory
+VOLUME /app/bin
+WORKDIR /app
+
+# Copy the provisioning script and ensure it is executable
+COPY build/hydra-client-provisioner.sh /app/hydra-client-provisioner.sh
+RUN chmod +x /app/hydra-client-provisioner.sh
+
+# Declare volume and set entrypoint
+VOLUME /config
+ENTRYPOINT ["bash", "/app/hydra-client-provisioner.sh"]

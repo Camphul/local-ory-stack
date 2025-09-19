@@ -1,0 +1,50 @@
+{
+  "credentials": {
+    "code": {
+      "identifiers": [
+        "user@example.com"
+      ],
+      "type": "code",
+      "version": 1
+    },
+    "password": {
+      "identifiers": [
+        "user@example.com"
+      ],
+      "config": {
+        "password": "Password123!"
+      },
+      "type": "password"
+    },
+    "webauthn": {
+      "identifiers": [
+        "user@example.com"
+      ],
+      "type": "webauthn"
+    }
+  },
+  "id": "b7991b0b-a781-4d0e-a34a-ef2a977c635c",
+  "organization_id": null,
+  "recovery_addresses": [
+    {
+      "id": "6f02ec6f-a985-4ddf-8b60-b309a554cf89",
+      "value": "user@example.com",
+      "via": "email"
+    }
+  ],
+  "schema_id": "user_v0",
+  "schema_url": "http://localhost:4433/schemas/dXNlcl92MA",
+  "state": "active",
+  "traits": {
+    "email": "user@example.com"
+  },
+  "verifiable_addresses": [
+    {
+      "id": "7107b99f-a940-4927-a8a2-af96e18d2a0e",
+      "status": "sent",
+      "value": "user@example.com",
+      "verified": true,
+      "via": "email"
+    }
+  ]
+}
