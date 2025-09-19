@@ -81,9 +81,6 @@ services:
     environment:
       ORY_SDK_URL: "http://hydra:4445"
       KRATOS_ADMIN_URL: "http://kratos:4434"
-      CATCH_DEV_CLIENT_ID: "e9f230ee-0a19-4b22-9098-b0bfb16136e9"
-      AUTH_DEV_CLIENT_ID: "a3daf564-1d41-402c-a29f-d75141865707"
-      M2M_AUTH_CATCH_DEV_CLIENT_ID: "d3da4e4c-5fa6-4180-aec1-37fda0437a85"
       HYDRA_VERSION: "v2.3.0"
     depends_on:
       hydra:
