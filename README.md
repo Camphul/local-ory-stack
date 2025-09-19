@@ -32,7 +32,6 @@ Some identities have been provisioned for testing purposes:
 - Hydra Public: http://localhost:4444/
 - Hydra Admin: http://localhost:4445/
 - Hydra Token User access: http://localhost:55555/
-- Hydra Consent UI: http://localhost:4460/
 - Kratos Public: http://localhost:4433/
 - Kratos Admin: http://localhost:4434/
 - Kratos Selfservice: http://localhost:4455/

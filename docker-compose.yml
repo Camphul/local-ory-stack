@@ -1,11 +1,11 @@
 name: local-ory-stack
 volumes:
-  kratos-sqlite:
-    name: kratos-sqlite
-  hydra-sqlite:
-    name: hydra-sqlite
-  ory-binaries:
-    name: ory-binaries
+  local-kratos-sqlite:
+    name: local-kratos-sqlite
+  local-hydra-sqlite:
+    name: local-hydra-sqlite
+  local-ory-binaries:
+    name: local-ory-binaries
 services:
   sqlite:
     container_name: sqlite
@@ -13,7 +13,7 @@ services:
     network_mode: none
     restart: on-failure:3
     volumes:
-      - hydra-sqlite:/mnt/sqlite
+      - local-hydra-sqlite:/mnt/sqlite
     command: "chmod -R 777 /mnt/sqlite"
     labels:
       org.springframework.boot.ignore: "true"
@@ -33,7 +33,7 @@ services:
         source: ./configs/hydra/config.yml
         target: /etc/config/hydra/config.yml
       - type: volume
-        source: hydra-sqlite
+        source: local-hydra-sqlite
         target: /var/lib/sqlite
         read_only: false
     command: migrate -c /etc/config/hydra/config.yml sql up -e --yes
@@ -64,7 +64,7 @@ services:
       - DSN=sqlite:///var/lib/sqlite/db.sqlite?_fk=true
     volumes:
       - type: volume
-        source: hydra-sqlite
+        source: local-hydra-sqlite
         target: /var/lib/sqlite
         read_only: false
       - type: bind
@@ -104,7 +104,7 @@ services:
         target: /config/m2m-auth-to-catch-client-dev.json
         read_only: true
       - type: volume
-        source: ory-binaries
+        source: local-ory-binaries
         target: /app/bin
         read_only: false
     restart: no
@@ -120,7 +120,7 @@ services:
       - DSN=sqlite:///var/lib/sqlite/db.sqlite?_fk=true&mode=rwc
     volumes:
       - type: volume
-        source: kratos-sqlite
+        source: local-kratos-sqlite
         target: /var/lib/sqlite
         read_only: false
       - type: bind
@@ -162,7 +162,7 @@ services:
     command: serve -c /etc/config/kratos/kratos.json --dev --watch-courier
     volumes:
       - type: volume
-        source: kratos-sqlite
+        source: local-kratos-sqlite
         target: /var/lib/sqlite
         read_only: false
       - type: bind
@@ -191,7 +191,7 @@ services:
         target: /config
         read_only: true
       - type: volume
-        source: ory-binaries
+        source: local-ory-binaries
         target: /app/bin
         read_only: false
     restart: no
