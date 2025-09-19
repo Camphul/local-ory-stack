@@ -1,0 +1,4 @@
+# This file is used by ShellCheck to configure linting rules for shell scripts.
+source-path=.
+disable=SC2002
+disable=SC1091
