@@ -6,7 +6,7 @@ if [ ! -f /app/bin/hydra ]; then
   curl -sSfL https://raw.githubusercontent.com/ory/meta/master/install.sh | bash -s -- -d -s -b /app/bin hydra "${HYDRA_VERSION}"
 fi
 echo "ORY_SDK_URL: $ORY_SDK_URL"
-echo "KRATOS_ADMIN_URL $KRATOS_ADMIN_URL"
+echo "KRATOS_ADMIN_URL: $KRATOS_ADMIN_URL"
 # sdk url is http://hydra:4445 when running locally with docker-compose
 pkce_client_file="/config/pkce-client-dev.json"
 m2m_client_file="/config/m2m-client-dev.json"

@@ -92,16 +92,16 @@ services:
         condition: service_healthy
     volumes:
       - type: bind
-        source: ./configs/hydra/pkce-catch-client-dev.json
-        target: /config/pkce-catch-client-dev.json
+        source: ./configs/hydra/pkce-client-dev.json
+        target: /config/pkce-client-dev.json
         read_only: true
       - type: bind
         source: ./configs/hydra/pkce-auth-client-dev.json
         target: /config/pkce-auth-client-dev.json
         read_only: true
       - type: bind
-        source: ./configs/hydra/m2m-auth-to-catch-client-dev.json
-        target: /config/m2m-auth-to-catch-client-dev.json
+        source: ./configs/hydra/m2m-client-dev.json
+        target: /config/m2m-client-dev.json
         read_only: true
       - type: volume
         source: local-ory-binaries
