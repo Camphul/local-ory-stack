@@ -167,6 +167,35 @@ Some identities have been provisioned for testing purposes:
 - Reset to a clean slate: `docker compose down --rmi local -v` to remove containers, networks, images (local) and volumes.
 - Network/DNS issues on corporate networks: try `docker compose pull` first or switch to a different network.
 
+### Spring Boot OAuth2 Resource Server: issuer URL mismatch
+When running Spring Boot resource servers locally against this stack, you may see JWT validation failures due to an issuer mismatch. Inside Docker, Hydra advertises itself as `http://hydra:4444` and will issue tokens with `iss` set accordingly. But during local development your Spring Boot app typically configures the issuer as `http://localhost:4444`. Spring Security then rejects tokens because the configured issuer does not match the token’s `iss` claim.
+
+Symptoms:
+- Errors like `InvalidIssuerException`, `JwtValidationException`, or `The iss claim is not valid` when using `spring.security.oauth2.resourceserver.jwt.issuer-uri`.
+
+Quick fix:
+- Configure Spring Boot to use only the JWKS endpoint so it validates signatures without enforcing the issuer. In `application.yml`:
+
+```yaml
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:4444/.well-known/jwks.json
+```
+
+Equivalent in `application.properties`:
+
+```
+spring.security.oauth2.resourceserver.jwt.jwk-set-uri=http://localhost:4444/.well-known/jwks.json
+```
+
+Note: This bypasses issuer validation and is suitable for local development only.
+
+Better fix (PRs welcome):
+- Align the issuer between Hydra and your app so tokens and configuration agree (for example by adjusting Hydra’s public base URL/issuer to `http://localhost:4444`, or by developing against a resolvable hostname that both Docker and your app use). If you have a robust, developer-friendly approach, please open a PR.
+
 ## Contributing
 Contributions are very welcome! To contribute:
 1. Open an issue describing the change or bug fix you propose.
