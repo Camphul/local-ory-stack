@@ -145,6 +145,12 @@ export KRATOS_ADMIN_URL=http://localhost:4434
 export ORY_SDK_URL=http://localhost:4445
 ```
 
+You may then use the CLI like this:
+```bash
+hydra list oauth2-clients
+kratos list identities
+```
+
 ## Credentials
 Some identities have been provisioned for testing purposes:
 - admin@example.com password: Password123!
