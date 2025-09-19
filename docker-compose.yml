@@ -96,10 +96,6 @@ services:
         target: /config/pkce-client-dev.json
         read_only: true
       - type: bind
-        source: ./configs/hydra/pkce-auth-client-dev.json
-        target: /config/pkce-auth-client-dev.json
-        read_only: true
-      - type: bind
         source: ./configs/hydra/m2m-client-dev.json
         target: /config/m2m-client-dev.json
         read_only: true
